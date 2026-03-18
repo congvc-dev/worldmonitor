@@ -1,0 +1,57 @@
+# Gradle
+.gradle/
+build/
+**/build/
+*.class
+
+# Android
+local.properties
+*.apk
+*.aab
+*.ap_
+google-services.json
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+Thumbs.db
+
+# Secrets / credentials — NEVER commit these
+.env
+.env.local
+*.env.*
+*.keystore
+*.jks
+secrets.properties
+
+# Kotlin
+*.kotlin_module
+
+# SQLDelight generated
+**/generated/sqldelight/
+
+# Generated sources
+**/generated/
+
+# Kermit debug logs
+kermit.log
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+/build
+/captures
+.externalNativeBuild
+.cxx
+/.kotlin/errors/
+/.kotlin/sessions/
+/.obsidian/
+/build-logic/.kotlin/
+/.idea/csv-editor.xml

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WorldMonitor</string>
+    <string name="tab_news">News</string>
+    <string name="tab_markets">Markets</string>
+    <string name="tab_map">Map</string>
+    <string name="tab_conflicts">Conflicts</string>
+    <string name="tab_alerts">Alerts</string>
+    <string name="error_retry">Retry</string>
+    <string name="offline_banner">Offline — showing cached data</string>
+    <string name="loading">Loading…</string>
+    <string name="map_truncated_format">Showing 2,000 of %1$d events</string>
+    <string name="no_alerts">No alert rules yet.</string>
+    <string name="add_alert_hint">Tap + to create your first alert</string>
+</resources>

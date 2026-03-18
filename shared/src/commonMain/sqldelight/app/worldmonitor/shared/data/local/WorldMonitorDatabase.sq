@@ -1,0 +1,125 @@
+-- ============================================================
+-- WorldMonitor SQLDelight Schema
+-- ============================================================
+
+-- News Items
+CREATE TABLE news_item (
+    id TEXT PRIMARY KEY NOT NULL,
+    title TEXT NOT NULL,
+    summary TEXT NOT NULL,
+    source TEXT NOT NULL,
+    category TEXT NOT NULL,
+    published_at INTEGER NOT NULL,
+    country_iso TEXT,
+    image_url TEXT,
+    severity TEXT NOT NULL DEFAULT 'NORMAL',
+    fetched_at INTEGER NOT NULL
+);
+
+-- Market Tickers
+CREATE TABLE market_ticker (
+    symbol TEXT PRIMARY KEY NOT NULL,
+    exchange TEXT NOT NULL,
+    price REAL NOT NULL,
+    change_pct REAL NOT NULL,
+    asset_type TEXT NOT NULL,
+    updated_at INTEGER NOT NULL
+);
+
+-- Conflict Events
+CREATE TABLE conflict_event (
+    id TEXT PRIMARY KEY NOT NULL,
+    lat REAL NOT NULL,
+    lon REAL NOT NULL,
+    event_type TEXT NOT NULL,
+    fatalities INTEGER NOT NULL DEFAULT 0,
+    country TEXT NOT NULL,
+    date INTEGER NOT NULL,
+    source TEXT NOT NULL,
+    actors_json TEXT NOT NULL,
+    fetched_at INTEGER NOT NULL
+);
+
+-- Alert Rules (local-only)
+CREATE TABLE alert_rule (
+    id TEXT PRIMARY KEY NOT NULL,
+    type TEXT NOT NULL,
+    name TEXT NOT NULL,
+    config_json TEXT NOT NULL,
+    enabled INTEGER NOT NULL DEFAULT 1,
+    created_at INTEGER NOT NULL,
+    last_fired INTEGER
+);
+
+-- ============================================================
+-- News Queries
+-- ============================================================
+selectAllNews:
+SELECT * FROM news_item ORDER BY published_at DESC;
+
+selectNewsByCategory:
+SELECT * FROM news_item WHERE category = :category ORDER BY published_at DESC;
+
+insertOrReplaceNews:
+INSERT OR REPLACE INTO news_item(id, title, summary, source, category, published_at, country_iso, image_url, severity, fetched_at)
+VALUES (:id, :title, :summary, :source, :category, :published_at, :country_iso, :image_url, :severity, :fetched_at);
+
+deleteNewsOlderThan:
+DELETE FROM news_item WHERE fetched_at < :threshold;
+
+selectLatestNewsFetchedAt:
+SELECT MAX(fetched_at) FROM news_item;
+
+-- ============================================================
+-- Market Queries
+-- ============================================================
+selectAllTickers:
+SELECT * FROM market_ticker ORDER BY symbol ASC;
+
+insertOrReplaceTicker:
+INSERT OR REPLACE INTO market_ticker(symbol, exchange, price, change_pct, asset_type, updated_at)
+VALUES (:symbol, :exchange, :price, :change_pct, :asset_type, :updated_at);
+
+selectLatestTickerUpdatedAt:
+SELECT MAX(updated_at) FROM market_ticker;
+
+-- ============================================================
+-- Conflict Queries
+-- ============================================================
+selectAllConflicts:
+SELECT * FROM conflict_event ORDER BY date DESC;
+
+selectConflictsByCountry:
+SELECT * FROM conflict_event WHERE country = :country ORDER BY date DESC;
+
+insertOrReplaceConflict:
+INSERT OR REPLACE INTO conflict_event(id, lat, lon, event_type, fatalities, country, date, source, actors_json, fetched_at)
+VALUES (:id, :lat, :lon, :event_type, :fatalities, :country, :date, :source, :actors_json, :fetched_at);
+
+deleteConflictsOlderThan:
+DELETE FROM conflict_event WHERE fetched_at < :threshold;
+
+selectLatestConflictFetchedAt:
+SELECT MAX(fetched_at) FROM conflict_event;
+
+-- ============================================================
+-- Alert Rule Queries
+-- ============================================================
+selectAllAlertRules:
+SELECT * FROM alert_rule ORDER BY created_at DESC;
+
+selectEnabledAlertRules:
+SELECT * FROM alert_rule WHERE enabled = 1 ORDER BY created_at DESC;
+
+insertAlertRule:
+INSERT INTO alert_rule(id, type, name, config_json, enabled, created_at, last_fired)
+VALUES (:id, :type, :name, :config_json, :enabled, :created_at, :last_fired);
+
+updateAlertRuleEnabled:
+UPDATE alert_rule SET enabled = :enabled WHERE id = :id;
+
+updateAlertRuleLastFired:
+UPDATE alert_rule SET last_fired = :last_fired WHERE id = :id;
+
+deleteAlertRule:
+DELETE FROM alert_rule WHERE id = :id;
